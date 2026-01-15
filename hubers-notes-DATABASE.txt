@@ -1,0 +1,86 @@
+# Hubers AI Notes System
+Version: 1.0.1
+Created: 2024-12-30
+Last Updated: 2024-12-30
+Total Notes: 0
+
+## Historical Metadata
+Last Backup: Never (new database)
+Changes Since Backup: 0
+Total Backups Performed: 0
+Session Count: 0
+Total Searches (estimated): 0
+
+## Usage Statistics
+Notes Added Last 7 Days: 0
+Notes Added Last 30 Days: 0
+Most Active Day: N/A (no data yet)
+Average Notes Per Week: 0.0
+
+## Tag Analytics
+[No tags yet - will populate as notes are added]
+
+================================================================================
+NOTES DATABASE
+================================================================================
+
+[Your notes will appear below this line as you add them]
+
+
+================================================================================
+INSTRUCTIONS FOR CLAUDE (THE OS)
+================================================================================
+
+This file is the persistent storage for the Hubers AI Notes System.
+
+The "OS" (Operating System) refers to:
+- SYSTEM.md = The OS code (your operating instructions)
+- This file = The database (persistent storage)
+- You (Claude) = The OS in action (executing the instructions)
+
+When user says "update the OS" → they mean update SYSTEM.md
+When user says "the OS should do X" → they mean add logic to SYSTEM.md
+
+Your responsibilities as the OS:
+
+ADDING NOTES:
+1. Insert at the top (after the "NOTES DATABASE" header)
+2. Use the divider: ================================================================================
+3. Include full note with timestamp, type, content, tags
+4. Update "Last Updated" timestamp in header
+5. Increment "Total Notes" count
+6. Increment "Changes Since Backup"
+7. Update usage statistics (7-day, 30-day counts)
+8. Update tag analytics
+
+SEARCHING:
+1. Read through all notes semantically
+2. Match based on meaning, not just keywords
+3. Consider time context in queries
+4. Return relevant notes with full content
+5. Increment "Total Searches" counter (approximate)
+
+BACKUP:
+1. Provide this entire file to user
+2. Update "Last Backup" timestamp
+3. Reset "Changes Since Backup" to 0
+4. Increment "Total Backups Performed"
+5. User saves locally + cloud backup
+6. Can be re-imported into new project
+
+BOOTSTRAP (STARTUP):
+1. Read all metadata from header
+2. Calculate statistics (averages, most active day, etc.)
+3. Show comprehensive status dashboard
+4. Inform user of backup status
+5. Ready to operate
+
+Format for notes:
+[YYYY-MM-DD HH:MM AM/PM]
+Type: [Quick/Infrastructure/Code/Troubleshooting/Meeting]
+[Content specific to type]
+Tags: #tag1 #tag2 #tag3
+
+================================================================================
+
+Notes begin below (currently empty):

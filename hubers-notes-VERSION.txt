@@ -1,0 +1,219 @@
+Hubers AI Notes System
+Version: 2.0.0
+Released: 2024-12-31
+
+================================================================================
+VERSION HISTORY
+================================================================================
+
+v2.0.0 (2024-12-31) - MAJOR RELEASE
+-------------------
+Added:
+- **Project Detection & Safety** - Automatically detects which project you're in
+- **Production Mode Protection** - Warns before modifying system in Prod
+- **Development Mode Freedom** - No warnings in Dev, modify freely
+- **Smart Cross-Project Suggestions** - Guides you to right project for task
+- **Clean folder structure** - Removed version from folder name
+- **Project-aware startup** - Shows correct welcome based on project
+
+Project Safety Features:
+🟢 Prod ("MY AI Notes - prod"):
+   - Use for real notes only
+   - Warns before system changes
+   - Suggests switching to Dev
+   - Safe from accidental modifications
+
+🔧 Dev ("MY AI Notes - dev"):
+   - Modify anything freely
+   - Test features safely
+   - No warnings
+   - Experiment without risk
+
+Why This Matters:
+- Prevents accidentally breaking production
+- Clear separation of concerns
+- Guides user to right project
+- Professional workflow
+- Can't mess up your real notes while experimenting
+
+Breaking Changes:
+- Now requires specific project names for safety features
+- Expected: "MY AI Notes - dev" and "MY AI Notes - prod"
+
+Migration from v1.x:
+- Extract new zip
+- Create two projects with exact names above
+- Upload files as per QUICKSTART.md
+
+
+v1.0.3 (2024-12-30)
+-------------------
+Added:
+- **Context window monitoring** - Always display usage (145k / 200k)
+- **Multi-level warnings** - At 75%, 90%, 95%, 98% capacity
+- **Backup triggers** - Every 5 changes, daily, at 90% context, on command
+- **Backup counter tracking** - Metadata tracks changes since last backup
+- **Timestamped backups** - Filename format: DATABASE-2024-12-30-1723.txt
+- **End-of-session protocol** - Reminds to backup before closing
+- **DESIGN-NOTES.md** - Complete design discussion documentation
+
+Changed:
+- Backup reminders now more aggressive (critical for data safety)
+- Context warnings start earlier (75% vs previous 90%)
+- DATABASE.txt metadata now tracks backup history
+
+Why:
+- User asked: "warn me to save as running out of tokens"
+- Context limit = data loss risk if not backed up
+- Need to preserve design decisions and rationale
+- Token cost understanding affects architecture
+
+Critical Features:
+🔴 At 95% context: CRITICAL warning - backup immediately
+📦 Every 5 notes: Backup reminder
+📊 Always visible: Context usage display
+💾 Timestamped files: Easy to track backup versions
+
+User Impact:
+- Won't lose work when hitting context limit
+- Clear warnings before danger
+- Easy to track backup history
+- Design rationale preserved for future reference
+
+
+v1.0.2 (2024-12-30)
+-------------------
+Added:
+- "OS" terminology explanation in bootstrap section
+- Enhanced model detection (specifically checks for Sonnet 4.5)
+- Comprehensive status dashboard on startup with rich metadata
+- Historical tracking: backup stats, session count, search count
+- Enhanced database metadata structure in notes.txt
+- New stats commands: "stats detail", "stats history"
+- Dashboard shows:  
+  * Note counts (total, 7-day, 30-day)
+  * Backup status (last backup, changes since, total backups)
+  * Tag analytics
+  * Usage patterns
+  * Token/cost analysis
+  * Context usage warnings
+
+Changed:
+- DATABASE.txt now includes historical metadata section
+- Startup display is much more informative
+- Model recommendations more specific (Sonnet 4.5 vs 4)
+- Stats tracking integrated into all operations
+
+Why:
+- Users wanted to see system state at a glance
+- Testing/backup workflows need historical context
+- Better understanding of "what changed since last backup"
+- Help users learn their own patterns
+
+
+v1.0.1 (2024-12-30)
+-------------------
+Added:
+- Startup detection and environment validation
+- Project vs Chat detection with clear error messages
+- Required files check on startup
+- Fresh start vs continuation detection
+- Model recommendation (Sonnet 4.5)
+- Diagnostic commands: "setup check", "system status", "model check"
+- Common issues & troubleshooting section
+- Error recovery guidance
+
+Changed:
+- SYSTEM.md now includes bootstrapping logic
+- Smarter first-time user experience
+- Better error messages when setup is wrong
+
+Why:
+- Users were confused about Project vs Chat
+- Needed guidance on first startup
+- Better self-diagnosis when things go wrong
+
+
+v1.0.0 (2024-12-30)
+-------------------
+Initial Release:
+- Core note capture and search functionality
+- 5 auto-detected note types
+- Auto-tagging system
+- Backup reminders
+- Token tracking
+- Session summaries
+
+
+================================================================================
+CURRENT VERSION FEATURES
+================================================================================
+
+✅ Startup & Environment Detection
+✅ Natural language note capture
+✅ Semantic search
+✅ Auto-formatting (5 note types)
+✅ Auto-tagging
+✅ Duplicate detection
+✅ Backup reminders (every 5 changes + weekly)
+✅ Token/cost tracking
+✅ Diagnostic commands
+✅ Error recovery guidance
+
+
+================================================================================
+KNOWN LIMITATIONS
+================================================================================
+
+- Context window: 200k tokens (will need periodic export/reset)
+- Search quality depends on note content clarity
+- No bulk import automation (manual for now)
+- Requires Claude Project (won't work in regular chat)
+
+
+================================================================================
+NEXT VERSION ROADMAP (v1.1.0+)
+================================================================================
+
+Planned Features:
+- Improved search with filters (by date range, by tag, by type)
+- Note linking (reference other notes)
+- Batch operations (edit multiple notes at once)
+- Export by date range
+- Statistics dashboard improvements
+- Custom note types (user-defined formats)
+
+
+================================================================================
+SYSTEM REQUIREMENTS
+================================================================================
+
+Required:
+- Claude.ai account (Pro or API access)
+- Claude Project (not regular chat)
+- Claude Sonnet 4.5 recommended (Haiku works, Opus is overkill)
+
+Recommended:
+- Backup strategy (local + cloud storage)
+- 200-500 notes expected (before context management needed)
+
+
+================================================================================
+SUPPORT & DOCUMENTATION
+================================================================================
+
+Files in this system:
+- VERSION.txt (this file) - version tracking
+- SYSTEM.md - Claude's operating instructions
+- DATABASE.txt - your notes storage
+- README.md - user documentation
+- CHANGELOG.md - detailed evolution log
+- SETUP.md - first-time setup guide
+
+For help:
+- Say "help" in your notes conversation
+- Check README.md for detailed usage
+- See CHANGELOG.md for what's changed
+
+
+================================================================================

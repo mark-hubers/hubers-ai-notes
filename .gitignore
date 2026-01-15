@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Local configuration
+*.local
+config.local.*
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Personal notes database backups (keep templates, ignore personal data)
+# hubers-notes-DATABASE.txt is fine - it's a template
+
+# Editor files
+*.swp
+*.swo
+.idea/
+.vscode/
+*.sublime-*
+
+# Archives (distribute separately)
+*.zip
+
+# Personal/Career documents (keep local only)
+MARK-*.md
+PROJECT-3-*.md
+NEXT-STEPS.md
+
+# Claude local settings
+.claude/
