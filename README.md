@@ -2,38 +2,29 @@
 
 **Version 2.0.0** | Zero-friction AI-powered notes for engineers
 
-A complete notes system that runs inside Claude Projects (claude.ai). You talk naturally, Claude structures and organizes, and semantic search finds anything later.
+A complete notes system that runs inside Claude Projects (claude.ai) and Claude Code (CLI). You talk naturally, Claude structures and organizes, and semantic search finds anything later.
 
 ---
 
-## Why This Exists
+## What This Really Is
 
-Traditional notes apps require you to:
-- Think of keywords
-- Choose folders
-- Add tags
-- Format prettily
-- Remember how you organized it
+> **An operating system written in natural language that runs inside Claude.**
 
-This system requires you to:
-- Dump your thoughts
-- That's it
+This isn't just a notes app. It's a full application with state management, CRUD operations, semantic search, backup systems, and tiered storage - all defined in ~1800 lines of English instead of code.
 
-**AI handles the rest.**
+See [VISION.md](VISION.md) for the full philosophy.
 
 ---
 
 ## Quick Example
 
 ```
-You: note: worked on EKS foo2, networking broke, security group blocked port 5432, took 2 hours to find
+You: note: worked on EKS foo2, networking broke, security group blocked port 5432
 
 Claude: [structures it]
         Type: Troubleshooting
         Service: EKS Cluster foo2
-        Problem: Networking issues
         Root Cause: Security group blocking port 5432
-        Time Spent: 2 hours
         Tags: #EKS #networking #security-groups
 
         Save?
@@ -51,133 +42,122 @@ Claude: Found it! [shows full note]
 
 ## Features
 
-- **Natural Language Everything** - Add and search with typos, casual language, whatever
-- **Semantic Search** - "database issue" finds notes about RDS, PostgreSQL, MySQL
-- **Auto-Structuring** - 5 note types auto-detected (Quick, Infrastructure, Code, Troubleshooting, Meeting)
-- **Auto-Tagging** - Extracts technologies, services, actions automatically
-- **Tiered Storage** - Hot/Warm/Cold tiers keep context efficient at scale
-- **Backup System** - Reminders every 5 changes, context warnings at 75%+
-- **Cost Tracking** - See token usage and estimated costs
-- **Dev/Prod Separation** - Safe experimentation in dev, protected production
+- **Natural Language Everything** - Add and search with typos, casual language
+- **Semantic Search** - "database issue" finds RDS, PostgreSQL, MySQL notes
+- **Auto-Structuring** - 5 note types auto-detected
+- **Auto-Tagging** - Extracts technologies, services automatically
+- **Tiered Storage** - Hot/Warm/Cold keeps context efficient
+- **Backup System** - Reminders every 5 changes, context warnings
+- **Dual Runtime** - Works on claude.ai (web) and Claude Code (CLI)
 
 ---
 
-## How It Works
+## Project Structure
 
-This system runs on **Claude Projects** (claude.ai):
-
-1. Upload the system files to a Claude Project
-2. Start a conversation
-3. Claude becomes your intelligent notes assistant
-4. Notes persist in PROJECT files (DATABASE.txt)
-
-**No code to run. No server to host. Just conversation.**
+```
+hubers-ai-notes/
+├── README.md              # You are here
+├── VISION.md              # Philosophy and architecture
+├── ROADMAP.md             # Future features
+├── QUICKSTART.md          # 5-minute setup
+│
+├── system/                # THE OS - upload these to Claude
+│   ├── SYSTEM.md          # Claude's operating instructions
+│   └── DATABASE.txt       # Notes storage template
+│
+├── docs/                  # Documentation
+│   ├── user-guide.md      # How to use the system
+│   ├── setup-web.md       # Claude.ai setup
+│   ├── sync.md            # CLI ↔ Web sync
+│   ├── changelog.md       # Version history
+│   └── version.txt        # Version info
+│
+├── learn/                 # Educational materials
+│   ├── ai-engineering.md  # AI app patterns
+│   ├── design-decisions.md# Why things work this way
+│   └── patterns.md        # Implementation patterns
+│
+└── tools/                 # CLI tools (coming soon)
+    ├── ai-note            # Quick note capture
+    ├── ai-chat            # Chat/email capture
+    └── ai-find            # Search notes
+```
 
 ---
 
-## Setup (5 Minutes)
+## Quick Start
 
-### Prerequisites
-- Claude Pro account ($20/month) or API access
-- Access to Claude Projects on claude.ai
-
-### Steps
+### For Claude.ai (Web)
 
 1. Download this repo
-2. Create two Claude Projects:
-   - `MY AI Notes - dev` (for building/testing)
-   - `MY AI Notes - prod` (for real notes)
-3. Upload files:
-   - **Dev**: All files
-   - **Prod**: Just `hubers-notes-SYSTEM.md` + `hubers-notes-DATABASE.txt`
-4. Start a conversation and say: "I'm ready to start"
+2. Create Claude Project: `MY AI Notes - prod`
+3. Upload `system/SYSTEM.md` and `system/DATABASE.txt`
+4. Start conversation: "I'm ready to start"
 
-See `QUICKSTART.md` for detailed walkthrough.
+### For Claude Code (CLI)
 
----
+```bash
+cd ~/git/mhubers/hubers-ai-notes
+claude
+# "note: your note here"
+# "find: search query"
+```
 
-## Files
-
-| File | Purpose |
-|------|---------|
-| `hubers-notes-SYSTEM.md` | Claude's operating instructions (the "OS") |
-| `hubers-notes-DATABASE.txt` | Your notes storage (template) |
-| `hubers-notes-README.md` | User documentation |
-| `hubers-notes-CHANGELOG.md` | Version history |
-| `hubers-notes-SETUP.md` | Detailed setup guide |
-| `hubers-notes-VERSION.txt` | Version info |
-| `QUICKSTART.md` | 5-minute getting started |
-| `AI-ENGINEERING-GUIDE.md` | Learn the AI patterns used |
-| `DESIGN-NOTES.md` | Full design discussion |
-| `IMPLEMENTATION-PATTERNS.md` | Technical patterns |
-| `PROJECT-SYNC-GUIDE.md` | Keeping dev/prod in sync |
+See [QUICKSTART.md](QUICKSTART.md) for detailed walkthrough.
 
 ---
 
-## Two-Project Workflow
+## Two Runtimes
 
-### Dev Project (`MY AI Notes - dev`)
-- Build features
-- Test changes
-- Learn how it works
-- Safe to break things
+| Platform | Best For | Files Needed |
+|----------|----------|--------------|
+| **claude.ai** | Mobile access, sharing | `system/SYSTEM.md`, `system/DATABASE.txt` |
+| **Claude Code** | Power users, automation | Full repo |
 
-### Prod Project (`MY AI Notes - prod`)
-- Add real work notes
-- Search your actual notes
-- Protected from accidental system changes
+Both read/write the same DATABASE.txt format. Sync via git.
 
 ---
 
 ## Cost
 
-| Usage Level | Estimated Cost |
-|-------------|---------------|
-| Light (5 notes/day) | ~$1-3/month |
-| Medium (15 notes/day) | ~$3-8/month |
-| Heavy (30+ notes/day) | ~$8-15/month |
-
-Uses your existing Claude Pro subscription.
+| Usage | Web (Pro subscription) | CLI (API) |
+|-------|------------------------|-----------|
+| Light | Included | ~$1-2/month |
+| Medium | Included | ~$3-5/month |
+| Heavy | Included | ~$5-10/month |
 
 ---
 
 ## Learn AI Engineering
 
-This project doubles as an AI engineering tutorial. The files document:
+This project demonstrates **prompt programming** - building applications using natural language as code. The `learn/` folder documents:
+
 - Prompt engineering patterns
 - Context window management
-- Tiered storage architecture
 - Token optimization
 - System prompt design
-
-See `AI-ENGINEERING-GUIDE.md` for the patterns.
-
----
-
-## Limitations
-
-- **Requires Claude Projects** - Won't work in regular chat
-- **Context Window** - 200k tokens (needs periodic export at scale)
-- **Web Only** (for now) - CLI version planned
 
 ---
 
 ## Roadmap
 
-- [ ] CLI version (Claude Code) for lower costs
-- [ ] Improved search filters
-- [ ] Note linking
-- [ ] Custom note types
-- [ ] Export by date range
+See [ROADMAP.md](ROADMAP.md) for full details.
+
+**Next up:**
+- [ ] `ai-note` CLI tool
+- [ ] `ai-chat` CLI tool
+- [ ] `ai-find` CLI tool
 
 ---
 
 ## Author
 
-Created by Mark Hubers as a practical notes solution and AI engineering learning project.
+Created by Mark Hubers - proving that experience + AI = unstoppable, regardless of age.
 
 ---
 
 ## License
 
-MIT License - Use freely, modify as needed.
+MIT License with Commons Clause - Use freely, modify, share. Commercial sale requires permission.
+
+See [LICENSE](LICENSE) for details.

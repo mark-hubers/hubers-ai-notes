@@ -48,24 +48,18 @@ Purpose: Actually using it for real notes
 
 ### Step 3: Upload Files (2 min)
 
-**To Dev Project - Upload ALL files:**
+**To Dev Project - Upload these files:**
 ```
-✅ hubers-notes-SYSTEM.md
-✅ hubers-notes-DATABASE.txt
-✅ hubers-notes-README.md
-✅ hubers-notes-CHANGELOG.md
-✅ hubers-notes-SETUP.md
-✅ hubers-notes-VERSION.txt
-✅ DESIGN-NOTES.md
-✅ AI-ENGINEERING-GUIDE.md
-✅ IMPLEMENTATION-PATTERNS.md
-✅ PROJECT-SYNC-GUIDE.md
+✅ system/SYSTEM.md
+✅ system/DATABASE.txt
+✅ docs/user-guide.md
+✅ learn/ai-engineering.md (optional - for learning)
 ```
 
 **To Prod Project - Upload ONLY:**
 ```
-✅ hubers-notes-SYSTEM.md
-✅ hubers-notes-DATABASE.txt (empty)
+✅ system/SYSTEM.md
+✅ system/DATABASE.txt (empty template)
 ```
 
 Done! You're ready.
